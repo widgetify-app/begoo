@@ -1,21 +1,21 @@
 import { useState } from 'react'
 import { t } from '@/common/i18n'
-import { LANGUAGE_IDS, type LanguageId } from '@/common/languages'
+import { firstLanguages, LANGUAGE_IDS } from '@/common/languages'
 import type { LibraryControls } from '../hooks/use-library'
 import { LanguageCard } from './language-card'
-
-const FIRST: LanguageId[] = ['fa', 'enfa', 'en', 'ar', 'ckb', 'tr']
 
 export function LanguagePicker({ library }: { library: LibraryControls }) {
 	const [showsAll, setShowsAll] = useState(false)
 
-	const shown = LANGUAGE_IDS.filter(
+	const first = firstLanguages()
+
+	const rest = LANGUAGE_IDS.filter(
 		(id) =>
-			showsAll ||
-			FIRST.includes(id) ||
-			library.ready.includes(id) ||
-			library.asked.includes(id)
+			!first.includes(id) &&
+			(showsAll || library.ready.includes(id) || library.asked.includes(id))
 	)
+
+	const shown = [...first, ...rest]
 
 	return (
 		<section aria-labelledby="languages" className="grid gap-4">

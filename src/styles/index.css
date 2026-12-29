@@ -2,20 +2,24 @@
 @import "./tokens.css";
 
 @font-face {
-	font-family: Vazirmatn;
-	src: url("/fonts/vazirmatn-regular.woff2");
-	font-weight: 400;
+	font-family: Arad;
+	src: url("/fonts/arad.woff2");
+	font-weight: 100 800;
 }
 
 @font-face {
-	font-family: Vazirmatn;
-	src: url("/fonts/vazirmatn-bold.woff2");
-	font-weight: 700;
+	font-family: "Baloo 2";
+	src: url("/fonts/baloo2.woff2");
+	font-weight: 400 800;
 }
 
 body {
 	font-family: var(--font-sans);
 	color: var(--color-fg-strong);
+}
+
+html[lang="fa"] {
+	--font-sans: Arad, "Baloo 2", Tahoma, sans-serif;
 }
 
 @layer base {

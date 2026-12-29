@@ -1,6 +1,6 @@
 import { t } from '@/common/i18n'
 import type { LanguageId } from '@/common/languages'
-import { notify } from '@/common/messages'
+import { notify, type Phase } from '@/common/messages'
 import { readLocal, writeLocal, writeSiteLanguage } from '@/common/storage'
 import { Button, Toggle } from '@/components/ui'
 import { Icon } from '@/icons'
@@ -8,6 +8,8 @@ import type { PageState } from '../hooks/use-page'
 import { askBar, requestAccess } from '../utils/connect-page'
 import { type PageConnection, REFUSAL_HINTS } from '../utils/page-connection'
 import { LanguageList } from './language-list'
+
+const ACTIVE: Phase[] = ['preparing', 'listening', 'finishing']
 
 interface SitePanelProps {
 	state: PageState
@@ -23,7 +25,7 @@ function hintFor(page: PageConnection): string {
 export function SitePanel({ state, onRefresh, onDictate }: SitePanelProps) {
 	const { tabId, page, ready, language } = state
 	const site = page.isConnected ? page.status : null
-	const isBusy = site !== null && site.phase !== 'idle'
+	const isBusy = site !== null && ACTIVE.includes(site.phase)
 	const canWriteOnPage = isBusy || (site?.hasField && !site.off)
 	const needsAccess = !page.isConnected && page.refusal === 'no-access'
 
@@ -94,11 +96,8 @@ export function SitePanel({ state, onRefresh, onDictate }: SitePanelProps) {
 						onToggle={() => switchSite(site.host, site.off)}
 					>
 						{t('popup.onThisSite')}
-						<small
-							dir="ltr"
-							className="block truncate text-right text-fg-muted text-xs"
-						>
-							{site.host}
+						<small className="block truncate text-fg-muted text-xs">
+							<bdi dir="ltr">{site.host}</bdi>
 						</small>
 					</Toggle>
 				</>

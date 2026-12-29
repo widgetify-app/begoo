@@ -1,4 +1,4 @@
-import type { MessageKey } from './i18n'
+import { formatNumber, getLocale, type Locale, type MessageKey } from './i18n'
 
 export type LanguageId = keyof typeof LANGUAGES
 
@@ -179,10 +179,19 @@ export const LANGUAGES = {
 
 export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[]
 
+const SHOWN_FIRST: Record<Locale, LanguageId[]> = {
+	en: ['en', 'fa', 'es', 'fr', 'de', 'ar'],
+	fa: ['fa', 'enfa', 'en', 'ar', 'ckb', 'tr'],
+}
+
+export function firstLanguages(): LanguageId[] {
+	return SHOWN_FIRST[getLocale()]
+}
+
 export function packOf(language: LanguageId): PackId {
 	return LANGUAGES[language].pack
 }
 
 export function toMegabytes(bytes: number): string {
-	return Math.round(bytes / 1024 / 1024).toLocaleString('fa')
+	return formatNumber(Math.round(bytes / 1024 / 1024))
 }

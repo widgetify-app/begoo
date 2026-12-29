@@ -1,5 +1,5 @@
 @theme {
-	--font-sans: Vazirmatn, Tahoma, sans-serif;
+	--font-sans: "Baloo 2", Arad, "Segoe UI", sans-serif;
 	--color-fg-strong: #464647;
 	--color-fg-muted: #69696a;
 	--color-surface: #fff;
@@ -7,9 +7,9 @@
 	--color-line: rgba(70, 70, 71, 0.15);
 	--color-fill: rgba(70, 70, 71, 0.05);
 	--color-fill-2: rgba(70, 70, 71, 0.1);
-	--color-brand: #536dfe;
+	--color-brand: #0b7f78;
 	--color-on-brand: #fff;
 	--color-on-brand-ring: rgba(255, 255, 255, 0.4);
-	--color-brand-fill: rgba(83, 109, 254, 0.1);
+	--color-brand-fill: rgba(11, 127, 120, 0.1);
 	--color-danger: #c22f4a;
 }

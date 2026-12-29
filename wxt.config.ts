@@ -30,7 +30,7 @@ export default defineConfig({
 		name: '__MSG_name__',
 		short_name: '__MSG_shortName__',
 		description: '__MSG_description__',
-		default_locale: 'fa',
+		default_locale: 'en',
 		minimum_chrome_version: '116',
 		permissions: [
 			'offscreen',
@@ -48,7 +48,10 @@ export default defineConfig({
 		cross_origin_embedder_policy: { value: 'require-corp' },
 		cross_origin_opener_policy: { value: 'same-origin' },
 		web_accessible_resources: [
-			{ resources: ['fonts/vazirmatn-regular.woff2'], matches: ['<all_urls>'] },
+			{
+				resources: ['fonts/arad.woff2', 'fonts/baloo2.woff2'],
+				matches: ['<all_urls>'],
+			},
 		],
 	},
 })

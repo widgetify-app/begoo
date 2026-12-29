@@ -20,7 +20,10 @@ Imports point down this list, never up. `background/` is outside `src` and only 
 ## Rules
 
 - `features/dictation-bar` runs in every frame of every page. It is plain TypeScript with no React, and it must stay small.
-- Persian text lives in `common/i18n/fa` and is read with `t()`. A greeting in another language lives in `common/languages.ts`.
+- The interface is in English and Persian, and starts in English. Text lives in `common/i18n/en` and `common/i18n/fa` and is read with `t()`. A test fails when one of them lacks a message.
+- `t()` reads the language at that moment, so never call it while a file loads. A page calls `useLocale()` once, and that sets the direction of the document too.
+- Use `start` and `end`, not `left` and `right`. The layout follows the interface language, and text someone dictates follows the language they speak.
+- Persian is set in Arad, English in Baloo 2.
 - Parts talk through `common/messages.ts`: `post`, `notify` and `listen`, with one type per address.
 - Only `common/storage.ts` touches `browser.storage`. The keys in it are saved on people's devices, so never rename one.
 - No comments. Name things well instead.

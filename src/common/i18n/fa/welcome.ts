@@ -1,5 +1,6 @@
 export const welcome = {
 	'welcome.brand': 'بگو، از ویجتیفای',
+	'welcome.interfaceLanguage': 'زبان افزونه',
 	'welcome.title': 'بگو، خودش مینویسه',
 	'welcome.lead': 'توی هر سایتی، به جای تایپ کردن حرف بزن',
 	'welcome.languages': 'به چه زبانی حرف میزنی؟',
@@ -11,6 +12,7 @@ export const welcome = {
 	'welcome.main': 'زبان اصلی',
 	'welcome.noDownload': 'بدون دانلود',
 	'welcome.interrupted': 'قطع شد، دوباره بزن',
+	'welcome.languageState': '{language}، {state}',
 	'welcome.downloadLanguage': 'دانلود {language}',
 	'welcome.downloadingLanguage': '{language} دانلود میشه',
 	'welcome.stopDownload': 'لغو دانلود {language}',

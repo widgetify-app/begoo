@@ -7,12 +7,12 @@ The package is `.output/begoo-<version>-chrome.zip`, from `npm run zip`. The nam
 | Field | Value |
 |---|---|
 | Category | Tools |
-| Language | Persian |
+| Language | English, with a Persian translation |
 | Privacy policy | https://github.com/widgetify-app/begoo/blob/main/PRIVACY.md |
 | Support | https://github.com/widgetify-app/begoo/issues |
 | Homepage | https://widgetify.ir |
 | Icon | `public/icons/icon128.png` |
-| Screenshots | `images/1` to `images/5`, 1280 by 800 |
+| Screenshots | `images/1` to `images/5`, 1280 by 800, English text in Baloo 2 |
 | Small promo tile | `images/promo-440x280.png` |
 
 ## Description, Persian
@@ -26,6 +26,7 @@ The package is `.output/begoo-<version>-chrome.zip`, from `npm run zip`. The nam
 • هر زبان یه بار دانلود میشه و بعدش بدون اینترنت کار میکنه
 • حرفت رو قبل از نوشته شدن میبینی و وسط کار میتونی زبان رو عوض کنی
 • جایی که مرورگر اجازه‌ی نوشتن نمیده، توی پنجره‌ی افزونه حرف بزن تا متنت کپی بشه
+• محیطش فارسی و انگلیسیه
 • برای هر سایت میتونی دکمه رو خاموش کنی
 
 بدون حساب کاربری و رایگان، از تیم ویجتیفای
@@ -43,7 +44,7 @@ Click a text field on any site, press the microphone button and speak. Pause for
 • Where the browser does not let extensions write, talk in the popup and paste the text.
 • Turn the button off on any site you like.
 
-Free, with no account. Made by the Widgetify team.
+The interface is in English and Persian. Free, with no account. Made by the Widgetify team.
 
 ## Privacy tab
 
@@ -65,5 +66,5 @@ Free, with no account. Made by the Widgetify team.
 ## Notes for the reviewer
 
 1. Install. The welcome page opens.
-2. Choose English («انگلیسی», "Hello") to download it, about 32 MB, then press «روشن کن» to allow the microphone.
+2. Choose English to download it, about 32 MB, then press "Turn on" to allow the microphone.
 3. Press the microphone button under the text box on that page and speak, or do the same on any site with a text field.

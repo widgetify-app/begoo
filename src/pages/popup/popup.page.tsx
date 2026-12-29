@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { t } from '@/common/i18n'
 import { notify } from '@/common/messages'
 import { Button } from '@/components/ui'
+import { useLocale } from '@/hooks/use-locale'
 import { useMicrophone } from '@/hooks/use-microphone'
 import { DictationPanel } from './components/dictation-panel'
 import { SitePanel } from './components/site-panel'
@@ -26,6 +27,7 @@ function SetupPanel({ hasLanguage }: { hasLanguage: boolean }) {
 }
 
 export function PopupPage() {
+	useLocale()
 	const { state, refresh } = usePage()
 	const microphone = useMicrophone()
 	const [isDictating, setIsDictating] = useState(false)

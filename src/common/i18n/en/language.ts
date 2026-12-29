@@ -1,0 +1,17 @@
+export const language = {
+	'language.fa': 'Persian',
+	'language.enfa': 'Persian + English',
+	'language.en': 'English',
+	'language.ar': 'Arabic',
+	'language.ckb': 'Kurdish, Sorani',
+	'language.tr': 'Turkish',
+	'language.az': 'Azerbaijani',
+	'language.kmr': 'Kurdish, Kurmanji',
+	'language.fr': 'French',
+	'language.de': 'German',
+	'language.es': 'Spanish',
+	'language.it': 'Italian',
+	'language.pt': 'Portuguese',
+	'language.ru': 'Russian',
+	'language.uk': 'Ukrainian',
+} as const

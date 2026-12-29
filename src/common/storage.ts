@@ -1,9 +1,11 @@
+import type { Locale } from './i18n'
 import type { LanguageId } from './languages'
 
 interface LocalValues {
 	mine: LanguageId[]
 	main: LanguageId | null
 	off: string[]
+	ui: Locale
 }
 
 interface SessionValues {

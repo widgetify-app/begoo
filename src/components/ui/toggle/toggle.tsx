@@ -26,7 +26,7 @@ export function Toggle({ isOn, onToggle, children }: ToggleProps) {
 				<span
 					className={cn(
 						'block size-4.5 rounded-full bg-surface transition-transform',
-						isOn && '-translate-x-4'
+						isOn && 'ltr:translate-x-4 rtl:-translate-x-4'
 					)}
 				/>
 			</span>

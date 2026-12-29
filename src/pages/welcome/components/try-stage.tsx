@@ -45,6 +45,7 @@ export function TryStage(props: TryStageProps) {
 	const heardAt = useRef(0)
 	const [phase, setPhase] = useState<Phase>('idle')
 	const [hasWritten, setHasWritten] = useState(false)
+	const [isEmpty, setIsEmpty] = useState(true)
 	const demo = useDemoLine(!isReady)
 	const [title, hint] = messageFor(props, phase, hasWritten)
 
@@ -85,7 +86,7 @@ export function TryStage(props: TryStageProps) {
 	return (
 		<aside
 			aria-label={t('welcome.try')}
-			className="h-140 px-4 pb-4 md:sticky md:top-0 md:h-screen md:py-6 md:pr-0 md:pl-6"
+			className="h-140 px-4 pb-4 md:sticky md:top-0 md:h-screen md:py-6 md:ps-0 md:pe-6"
 		>
 			<div className="flex h-full flex-col items-center justify-center gap-6 overflow-hidden rounded-[32px] bg-brand px-4 py-8 text-on-brand md:gap-10 md:p-10">
 				<SoundWave ref={wave} />
@@ -96,6 +97,8 @@ export function TryStage(props: TryStageProps) {
 				{isReady ? (
 					<textarea
 						ref={field}
+						dir={isEmpty ? undefined : 'auto'}
+						onInput={(event) => setIsEmpty(!event.currentTarget.value)}
 						aria-label={t('welcome.try')}
 						placeholder={t('welcome.tryPlaceholder')}
 						className={`${PAPER} resize-none placeholder:text-fg-muted focus:outline-4 focus:outline-on-brand-ring`}

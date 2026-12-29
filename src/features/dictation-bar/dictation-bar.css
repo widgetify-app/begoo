@@ -10,14 +10,14 @@
 	--line: rgba(70, 70, 71, 0.15);
 	--fill: rgba(70, 70, 71, 0.05);
 	--fill-hover: rgba(70, 70, 71, 0.1);
-	--brand: #536dfe;
-	--brand-fill: rgba(83, 109, 254, 0.1);
+	--brand: #0b7f78;
+	--brand-fill: rgba(11, 127, 120, 0.1);
 	position: relative;
 	width: max-content;
 	direction: rtl;
 	font:
-		14px / 1.6 BegooVazirmatn,
-		Vazirmatn,
+		14px / 1.6 BegooArad,
+		BegooBaloo,
 		Tahoma,
 		sans-serif;
 	color: var(--ink);
@@ -25,6 +25,10 @@
 
 .root.ltr {
 	direction: ltr;
+}
+
+.root:lang(en) {
+	font-family: BegooBaloo, BegooArad, "Segoe UI", sans-serif;
 }
 
 button {
@@ -210,13 +214,17 @@ button:focus-visible {
 .menu {
 	position: absolute;
 	bottom: 56px;
-	inset-inline-end: 48px;
+	left: 48px;
 	min-width: 200px;
 	max-height: 260px;
 	overflow: auto;
 	padding: 8px;
 	border-radius: 16px;
-	direction: rtl;
+}
+
+.ltr .menu {
+	right: 48px;
+	left: auto;
 }
 
 .menu.below {

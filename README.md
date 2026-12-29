@@ -6,6 +6,7 @@ Voice typing for any website, by [Widgetify](https://widgetify.ir). Click a text
 
 - **Private.** Speech is recognised on your device. No audio is sent anywhere.
 - **14 languages,** Persian first. You download only the ones you want, about 30 MB each, once. After that it works offline.
+- **In English and Persian.** Change the interface language from the globe on the welcome page.
 - **You see it before it is written.** The bar shows your words live. When you pause, a line runs out and the text goes into the field. Talk again and the line starts over.
 - **Closed pages too.** Where the browser lets no extension in, such as another extension's new tab, you can talk in the popup and paste.
 

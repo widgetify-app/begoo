@@ -1,4 +1,4 @@
-import { t } from '@/common/i18n'
+import { getLocale, localeDirection, subscribeLocale, t } from '@/common/i18n'
 import { LANGUAGES, type LanguageId, toMegabytes } from '@/common/languages'
 import {
 	type BackgroundRequest,
@@ -10,6 +10,7 @@ import {
 	post,
 	type SiteLanguages,
 } from '@/common/messages'
+import { followSavedLocale, loadLocale } from '@/common/saved-locale'
 import { onLocalChange, readLocal, writeSiteLanguage } from '@/common/storage'
 import styles from './dictation-bar.css?inline'
 import { barMarkup, liveText } from './utils/bar-markup'
@@ -24,7 +25,12 @@ export interface BarObserver {
 }
 
 const HOST_MARK = 'data-begoo'
-const FONT = 'BegooVazirmatn'
+
+const FONTS = {
+	BegooArad: '/fonts/arad.woff2',
+	BegooBaloo: '/fonts/baloo2.woff2',
+} as const
+
 const DONE_FOR = 2500
 const FAILED_FOR = 7000
 const BLUR_DELAY = 150
@@ -42,6 +48,7 @@ export class DictationBar {
 	#languages: LanguageId[] = []
 	#phase: Phase = 'idle'
 	#isOff = false
+	#hasFonts = false
 	#isMenuOpen = false
 	#partial = ''
 	#status = ''
@@ -66,13 +73,6 @@ export class DictationBar {
 	}
 
 	start(): void {
-		const font = browser.runtime.getURL('/fonts/vazirmatn-regular.woff2')
-
-		new FontFace(FONT, `url(${font})`).load().then(
-			(face) => document.fonts.add(face),
-			() => {}
-		)
-
 		this.#root.addEventListener('mousedown', (event) => {
 			if (!(event.target instanceof HTMLTextAreaElement)) event.preventDefault()
 		})
@@ -84,12 +84,14 @@ export class DictationBar {
 		this.#on(window, 'resize', () => this.#place())
 
 		this.#cleanups.push(
+			followSavedLocale(),
+			subscribeLocale(() => this.#draw()),
 			listen('bar', (request) => this.#onRequest(request)),
 			onLocalChange(['off'], () => this.#readOff()),
 			onLocalChange(['mine', 'main'], () => this.#onLibraryChange())
 		)
 
-		this.#readOff()
+		loadLocale().then(() => this.#readOff())
 	}
 
 	destroy(): void {
@@ -381,14 +383,16 @@ export class DictationBar {
 	#draw(): void {
 		if (!this.#field) return
 		if (!this.#host.isConnected) document.documentElement.append(this.#host)
+		this.#loadFonts()
 
-		const isLeftToRight =
-			this.#phase === 'listening' &&
-			this.#language !== undefined &&
-			LANGUAGES[this.#language].direction === 'ltr'
+		const direction =
+			this.#phase === 'listening' && this.#language
+				? LANGUAGES[this.#language].direction
+				: localeDirection()
 
 		this.#host.style.display = 'block'
-		this.#box.className = isLeftToRight ? 'root ltr' : 'root'
+		this.#box.className = direction === 'ltr' ? 'root ltr' : 'root'
+		this.#box.lang = getLocale()
 
 		this.#box.innerHTML = barMarkup({
 			phase: this.#phase,
@@ -401,6 +405,21 @@ export class DictationBar {
 		})
 
 		this.#place()
+	}
+
+	#loadFonts(): void {
+		if (this.#hasFonts) return
+		this.#hasFonts = true
+
+		for (const [name, path] of Object.entries(FONTS)) {
+			const url = browser.runtime.getURL(path as (typeof FONTS)[keyof typeof FONTS])
+			const face = new FontFace(name, `url(${url})`, { weight: '400 800' })
+
+			face.load().then(
+				() => document.fonts.add(face),
+				() => {}
+			)
+		}
 	}
 
 	#place(): void {

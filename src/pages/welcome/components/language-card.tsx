@@ -51,7 +51,9 @@ function noteOf(id: LanguageId, state: CardState, library: LibraryControls): str
 }
 
 function labelOf(name: string, note: string, state: CardState): string {
-	if (state === 'ready') return `${name}، ${note}`
+	if (state === 'ready')
+		return t('welcome.languageState', { language: name, state: note })
+
 	if (state === 'busy') return t('welcome.downloadingLanguage', { language: name })
 	return t('welcome.downloadLanguage', { language: name })
 }
@@ -74,7 +76,7 @@ export function LanguageCard({ id, library }: LanguageCardProps) {
 			className="group relative min-w-0 overflow-hidden rounded-2xl bg-surface"
 		>
 			<span
-				className="absolute inset-0 origin-right scale-x-(--share) bg-brand-fill transition-transform duration-200 ease-linear"
+				className="absolute inset-0 scale-x-(--share) ltr:origin-left rtl:origin-right bg-brand-fill transition-transform duration-200 ease-linear"
 				style={{ '--share': share } as CSSProperties}
 			/>
 			<button
@@ -90,13 +92,12 @@ export function LanguageCard({ id, library }: LanguageCardProps) {
 				)}
 			>
 				<span
-					dir={direction}
 					className={cn(
-						'w-full overflow-hidden whitespace-nowrap text-right font-bold text-[26px] leading-normal',
+						'w-full overflow-hidden whitespace-nowrap text-start font-bold text-[26px] leading-normal',
 						state === 'ready' && 'text-brand'
 					)}
 				>
-					{greeting}
+					<bdi dir={direction}>{greeting}</bdi>
 				</span>
 				<span className="flex w-full items-end justify-between gap-2">
 					<span>
@@ -149,7 +150,7 @@ function CornerButton({ icon, label, onClick, className }: CornerButtonProps) {
 			aria-label={label}
 			onClick={onClick}
 			className={cn(
-				'focus-ring absolute top-2 left-2 grid size-8 place-items-center rounded-full text-fg-muted hover:bg-fill-2',
+				'focus-ring absolute end-2 top-2 grid size-8 place-items-center rounded-full text-fg-muted hover:bg-fill-2',
 				className
 			)}
 		>

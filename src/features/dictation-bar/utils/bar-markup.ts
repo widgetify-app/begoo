@@ -1,4 +1,4 @@
-import { t } from '@/common/i18n'
+import { localeDirection, t } from '@/common/i18n'
 import { LANGUAGES, type LanguageId } from '@/common/languages'
 import type { Phase } from '@/common/messages'
 import { escapeHtml } from '@/common/utils/escape-html'
@@ -34,7 +34,7 @@ function menu(view: BarView): string {
 		return `<button data-language="${id}" class="${style}">${t(LANGUAGES[id].name)}</button>`
 	})
 
-	return `<div class="menu">${items.join('')}<hr><button data-action="more">${t('bar.newLanguage')}</button></div>`
+	return `<div class="menu" dir="${localeDirection()}">${items.join('')}<hr><button data-action="more">${t('bar.newLanguage')}</button></div>`
 }
 
 function listening(view: BarView): string {

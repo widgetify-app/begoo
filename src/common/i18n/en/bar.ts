@@ -1,0 +1,17 @@
+export const bar = {
+	'bar.start': 'Start voice typing',
+	'bar.stop': 'Stop',
+	'bar.cancel': 'Cancel',
+	'bar.changeLanguage': 'Change language',
+	'bar.newLanguage': 'Add a language',
+	'bar.listening': 'Go ahead, I’m listening',
+	'bar.preparing': 'Getting ready',
+	'bar.downloading': 'Getting {language}, {got} of {total} MB',
+	'bar.finishing': 'Writing the last sentence',
+	'bar.done': 'Written',
+	'bar.failed': 'That didn’t work, try again',
+	'bar.needsMicrophone': 'Turn on the microphone on the page that opened',
+	'bar.textReady': 'Your text is ready',
+	'bar.text': 'Text',
+	'bar.copy': 'Copy',
+} as const

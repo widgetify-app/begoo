@@ -2,7 +2,7 @@
 
 # بگو (Begoo)
 
-Voice typing for any website, by [Widgetify](https://widgetify.ir). Click a text field, press the microphone button next to it and talk. The text appears in the field.
+Voice typing for any website, by [Widgetify](https://widgetify.ir). See it in motion at [widgetify-app.github.io/begoo](https://widgetify-app.github.io/begoo/). Click a text field, press the microphone button next to it and talk. The text appears in the field.
 
 - **Private.** Speech is recognised on your device. No audio is sent anywhere.
 - **14 languages,** Persian first. You download only the ones you want, about 30 MB each, once. After that it works offline.

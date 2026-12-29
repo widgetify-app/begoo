@@ -13,6 +13,7 @@ Stack: TypeScript, React 19, WXT, Tailwind 4, Biome, bun for tests. Chrome and E
 | `entrypoints/`, `background/`, the manifest | [entrypoints/README.md](entrypoints/README.md): the entry points, every permission and why, models on the CDN |
 | `public/engine`, `public/fonts` | [THIRD-PARTY.md](THIRD-PARTY.md): sources, versions and licences |
 | Anything that saves, sends or reads data | [PRIVACY.md](PRIVACY.md): what we promise people |
+| `docs/` | The site on GitHub Pages: plain HTML, CSS and JS with no build. `story.js` moves the five bars between the `data-slot` places as the page scrolls. Every text is there in English and Persian. A push to `main` publishes it. |
 | A release or the store page | [store/LISTING.md](store/LISTING.md): texts, images and permission reasons |
 
 When a document and the code disagree, fix the document in the same change.

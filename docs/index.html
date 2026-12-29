@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begoo</title>
+<meta name="claude:search" content="A short scroll-driven intro page for Begoo, a browser extension that types what you say. Five sound bars stay on screen and change role as the reader scrolls. In English and Persian.">
+<meta name="description" content="Voice typing for the websites you use, on your own device. Persian and 13 more languages.">
+<meta property="og:title" content="Begoo. Speak. It types.">
+<meta property="og:description" content="Voice typing for the websites you use, on your own device.">
+<meta property="og:image" content="https://widgetify-app.github.io/begoo/share.png">
+<meta name="theme-color" content="#0b7f78">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="name" href="#start"><span lang="en">Begoo</span><span lang="fa">بگو</span></a>
+<button type="button" id="language"><span lang="en"><span lang="fa">فارسی</span></span><span lang="fa">English</span></button>
+<a class="code" href="https://github.com/widgetify-app/begoo">GitHub</a>
+</header>
+<main id="start">
+<div class="stage">
+<section class="scene hero">
+<div class="slot mark" data-slot="hero" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h1><span lang="en">Speak. It types.</span><span lang="fa">بگو، خودش مینویسه</span></h1>
+<p><span lang="en">Scroll. That’s your voice</span><span lang="fa">اسکرول کن، این صدای توئه</span></p>
+</section>
+<div class="sheet" data-sheet="0">
+<section class="scene typing">
+<div class="steps">
+<h2 data-step="0"><span lang="en">Talk</span><span lang="fa">حرف بزن</span></h2>
+<h2 data-step="1"><span lang="en">See it live</span><span lang="fa">همون لحظه ببین</span></h2>
+<h2 data-step="2"><span lang="en">Pause, and it’s written</span><span lang="fa">مکث کن، نوشته میشه</span></h2>
+</div>
+<div class="demo">
+<div class="field"><span class="written"><span lang="en">Can we move the meeting by an hour?</span><span lang="fa">جلسه رو یه ساعت عقب بندازیم؟</span></span><i class="caret"></i></div>
+<div class="bar">
+<span class="stop"></span>
+<div class="slot wave" data-slot="typing" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<span class="live"><span lang="en"><b>Can</b> <b>we</b> <b>move</b> <b>the</b> <b>meeting</b> <b>by</b> <b>an</b> <b>hour?</b></span><span lang="fa"><b>جلسه</b> <b>رو</b> <b>یه</b> <b>ساعت</b> <b>عقب</b> <b>بندازیم؟</b></span><u></u></span>
+<span class="chip"><span lang="en">English</span><span lang="fa">فارسی</span></span>
+</div>
+</div>
+</section>
+</div>
+<section class="scene languages">
+<p class="row" data-row="0" aria-hidden="true"><bdi>Hello</bdi><bdi>سلام</bdi><bdi>Hola</bdi><bdi>Bonjour</bdi><bdi>Merhaba</bdi><bdi>Привет</bdi><bdi>Hello</bdi><bdi>سلام</bdi><bdi>Hola</bdi><bdi>Bonjour</bdi><bdi>Merhaba</bdi><bdi>Привет</bdi></p>
+<div class="middle">
+<div class="slot wave" data-slot="languages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h2><span lang="en">Persian and 13 more languages</span><span lang="fa">فارسی و ۱۳ زبان دیگه</span></h2>
+<p><span lang="en">Each one downloads once, then works offline</span><span lang="fa">هرکدوم یه بار دانلود میشه و بعدش بدون اینترنت کار میکنه</span></p>
+</div>
+<p class="row" data-row="1" aria-hidden="true"><bdi>Ciao</bdi><bdi>مرحبا</bdi><bdi>Hallo</bdi><bdi>Olá</bdi><bdi>سڵاو</bdi><bdi>Привіт</bdi><bdi>Ciao</bdi><bdi>مرحبا</bdi><bdi>Hallo</bdi><bdi>Olá</bdi><bdi>سڵاو</bdi><bdi>Привіт</bdi></p>
+</section>
+<div class="sheet" data-sheet="1">
+<section class="scene private">
+<div class="device"><div class="slot wave" data-slot="private" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<h2><span lang="en">Your voice stays on your device</span><span lang="fa">صدات از دستگاهت بیرون نمیره</span></h2>
+<p><span lang="en">Speech becomes text right there. No account, no server listening</span><span lang="fa">حرفت همونجا به متن تبدیل میشه. نه حسابی، نه سروری که گوش بده</span></p>
+<p class="model"><span lang="en">Runs on <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a>, an open speech model from Telegram</span><span lang="fa">با مدل متن‌باز <a href="https://huggingface.co/TelegramMessenger/TinyASR"><bdi>TinyASR</bdi></a> از تلگرام</span></p>
+</section>
+</div>
+<section class="scene end">
+<div class="disc"><div class="slot mark" data-slot="end" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+<h2><span lang="en">Begoo</span><span lang="fa">بگو</span></h2>
+<p><span lang="en">Coming soon to the Chrome Web Store</span><span lang="fa">به‌زودی توی کروم استور</span></p>
+<div class="actions">
+<a class="main" id="store" href="https://github.com/widgetify-app/begoo"><span lang="en">See it on GitHub</span><span lang="fa">توی گیت‌هاب ببین</span></a>
+<nav>
+<a href="https://github.com/widgetify-app/begoo/blob/main/PRIVACY.md"><span lang="en">Privacy</span><span lang="fa">حریم خصوصی</span></a>
+<a href="https://widgetify.ir"><span lang="en">Made by Widgetify</span><span lang="fa">ساخته‌ی ویجتیفای</span></a>
+</nav>
+</div>
+</section>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</main>
+<script src="story.js"></script>
+</body>
+</html>

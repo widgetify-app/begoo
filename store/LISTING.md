@@ -10,7 +10,7 @@ The package is `.output/begoo-<version>-chrome.zip`, from `npm run zip`. The nam
 | Language | English, with a Persian translation |
 | Privacy policy | https://github.com/widgetify-app/begoo/blob/main/PRIVACY.md |
 | Support | https://github.com/widgetify-app/begoo/issues |
-| Homepage | https://widgetify.ir |
+| Homepage | https://widgetify-app.github.io/begoo/ |
 | Icon | `public/icons/icon128.png` |
 | Screenshots | `images/1` to `images/5`, 1280 by 800, English text in Baloo 2 |
 | Small promo tile | `images/promo-440x280.png` |

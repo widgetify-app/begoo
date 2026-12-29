@@ -10,7 +10,11 @@ Voice typing for any website, by [Widgetify](https://widgetify.ir). See it in mo
 - **You see it before it is written.** The bar shows your words live. When you pause, a line runs out and the text goes into the field. Talk again and the line starts over.
 - **Closed pages too.** Where the browser lets no extension in, such as another extension's new tab, you can talk in the popup and paste.
 
-## Try it
+## Install
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/idolgalocceedennmgabnngcbipdhjfj).
+
+## Build it yourself
 
 You need Chrome or Edge 116 or newer, Node and [Bun](https://bun.sh).
 

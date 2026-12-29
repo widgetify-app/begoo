@@ -6,6 +6,7 @@ The package is `.output/begoo-<version>-chrome.zip`, from `npm run zip`. The nam
 
 | Field | Value |
 |---|---|
+| Address | https://chromewebstore.google.com/detail/idolgalocceedennmgabnngcbipdhjfj |
 | Category | Tools |
 | Language | English, with a Persian translation |
 | Privacy policy | https://github.com/widgetify-app/begoo/blob/main/PRIVACY.md |

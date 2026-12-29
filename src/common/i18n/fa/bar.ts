@@ -1,0 +1,17 @@
+export const bar = {
+	'bar.start': 'شروع تایپ صوتی',
+	'bar.stop': 'تمومش کن',
+	'bar.cancel': 'لغو',
+	'bar.changeLanguage': 'تغییر زبان',
+	'bar.newLanguage': 'زبان تازه',
+	'bar.listening': 'بگو، گوش میدم',
+	'bar.preparing': 'آماده میشه',
+	'bar.downloading': '{language} آماده میشه، {got} از {total} مگابایت',
+	'bar.finishing': 'آخرین جمله رو مینویسه',
+	'bar.done': 'نوشته شد',
+	'bar.failed': 'نشد، دوباره امتحان کن',
+	'bar.needsMicrophone': 'توی صفحه‌ای که باز شد، میکروفون رو روشن کن',
+	'bar.textReady': 'متنت آماده‌ست',
+	'bar.text': 'متن',
+	'bar.copy': 'کپی کن',
+} as const

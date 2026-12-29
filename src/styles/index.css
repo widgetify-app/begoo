@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url("/fonts/vazirmatn-regular.woff2");
+	font-weight: 400;
+}
+
+@font-face {
+	font-family: Vazirmatn;
+	src: url("/fonts/vazirmatn-bold.woff2");
+	font-weight: 700;
+}
+
+body {
+	font-family: var(--font-sans);
+	color: var(--color-fg-strong);
+}
+
+@layer base {
+	button {
+		cursor: pointer;
+	}
+}
+
+@utility focus-ring {
+	outline: none;
+
+	&:focus-visible {
+		outline: 2px solid var(--color-brand);
+		outline-offset: 2px;
+	}
+}
+
+@keyframes drain {
+	from {
+		transform: scaleX(1);
+	}
+
+	to {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes wait {
+	from {
+		transform: scaleX(1);
+		opacity: 0.15;
+	}
+
+	to {
+		transform: scaleX(1);
+		opacity: 0.6;
+	}
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}
